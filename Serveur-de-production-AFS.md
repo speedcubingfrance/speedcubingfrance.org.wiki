@@ -5,12 +5,10 @@ Le serveur de production de l'AFS est un VPS chez OVH (cf les infos des identifi
 Une fois le VPS d'OVH (ré)-installé (choisir Debian 9 en anglais), il faut se logger dessus (en root), récupérer le fichier `scripts/bootstrap.sh` du dépôt et l'exécuter.
 
 ```bash
-wget https://raw.githubusercontent.com/speedcubingfrance/speedcubingfrance.org/v2/scripts/bootstrap.sh
+wget https://raw.githubusercontent.com/speedcubingfrance/speedcubingfrance.org/merge/scripts/bootstrap.sh
 chmod +x ./bootstrap.sh
 ./bootstrap.sh
 ```
-
-FIXME: changer v2 quand la branche est fusionnée
 
 Il devrait :
 
