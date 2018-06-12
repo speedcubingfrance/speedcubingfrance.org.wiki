@@ -1,3 +1,5 @@
+## Premier déploiement (bootstrap)
+
 Le serveur de production de l'AFS est un VPS chez OVH (cf les infos des identifiants).
 
 Une fois le VPS d'OVH (ré)-installé, il faut récupérer le fichier `scripts/bootstrap.sh` du dépôt et l'exécuter.
@@ -30,7 +32,7 @@ Le bootstrap AFS quand à lui devrait :
   - Optionnellement mettre en place rails et une db vierge
   - Optionnellement mettre en place les variables d'environnements (dans le fichier `.env.production`)
 
-#### Notes concernant nginx
+### Notes concernant nginx
 
 Lors du premier déploiement le certificat SSL n'est pas encore généré, il y a donc deux fichier de configuration pour `www.speedcubingfrance.org` :
 
@@ -39,5 +41,38 @@ Lors du premier déploiement le certificat SSL n'est pas encore généré, il y 
 
 Lors du bootsrap le script devrait automatiquement retirer la première configuration et ajouter la deuxième.
 Néanmoins si la création du certificat échoue, il faudra remettre la configuration initiale en état (dans `/etc/nginx/conf.d`), retirer la configuration `post_certif.conf`, et vider le fichier `/etc/nginx/afs_https.conf` (il *doit* exister !).
+
+## Déploiement régulier
+
+Le script `deploy.sh` contient des commandes utiles pour le déploiement :
+
+  - `pull_latest` : récupère la dernière master.
+  - `restart_app` : (re)-démarre le serveur puma.
+  - `rebuild_rails` : installe les gems ruby, recompile les assets, et lance `restart_app`.
+
+Il suffit alors de lancer :
+
+`ssh afs@dev.speedcubingfrance.org speedcubingfrance.org/scripts/deploy.sh pull_latest rebuild_rails`
+
+Et de se logguer pour effectuer les éventuelles migrations (ne pas oublier de redémarrer de serveur après les migrations !).
+
+
+## Backup
+
+Pour récupérer un backup de la base de données de production :
+
+`pg_dump -Fc --no-acl --no-owner -h localhost -U speedcubingfrance speedcubingfrance-prod > prod.dump`
+
+## Restauration d'un backup
+
+### En production
+
+Mettre latest.dump sur le serveur, et lancer :
+`pg_restore --verbose --clean --no-acl --no-owner -h localhost -U speedcubingfrance -d speedcubingfrance-prod latest.dump`
+
+
+### En local
+
+`pg_restore --verbose --clean --no-acl --no-owner -h localhost -U speedcubingfrance -d speedcubingfrance-dev latest.dump`
 
 
