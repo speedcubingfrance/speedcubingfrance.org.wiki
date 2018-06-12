@@ -32,6 +32,8 @@ Le bootstrap AFS quand à lui devrait :
   - Optionnellement mettre en place rails et une db vierge
   - Optionnellement mettre en place les variables d'environnements (dans le fichier `.env.production`) : `WCA_CLIENT_ID`, `WCA_CLIENT_SECRET`, `SENDGRID_API_KEY`.
 
+Une fois le bootstrap terminé, il faut démarrer le serveur avec le **compte AFS** : `ssh afs@speedcubingfrance.org speedcubingfrance.org/scripts/deploy.sh rebuild_rails`.
+
 ### Notes concernant nginx
 
 Lors du premier déploiement le certificat SSL n'est pas encore généré, il y a donc deux fichier de configuration pour `www.speedcubingfrance.org` :
