@@ -30,7 +30,7 @@ Le bootstrap AFS quand à lui devrait :
   - Installer rbenv et la version de ruby nécessaire pour le site
   - Installer le crontab des jobs rake
   - Optionnellement mettre en place rails et une db vierge
-  - Optionnellement mettre en place les variables d'environnements (dans le fichier `.env.production`)
+  - Optionnellement mettre en place les variables d'environnements (dans le fichier `.env.production`) : `WCA_CLIENT_ID`, `WCA_CLIENT_SECRET`, `SENDGRID_API_KEY`.
 
 ### Notes concernant nginx
 
