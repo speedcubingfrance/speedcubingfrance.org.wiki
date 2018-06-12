@@ -2,7 +2,7 @@
 
 Le serveur de production de l'AFS est un VPS chez OVH (cf les infos des identifiants).
 
-Une fois le VPS d'OVH (ré)-installé (choisir Debian 9 en anglais), il faut récupérer le fichier `scripts/bootstrap.sh` du dépôt et l'exécuter.
+Une fois le VPS d'OVH (ré)-installé (choisir Debian 9 en anglais), il faut se logger dessus (en root), récupérer le fichier `scripts/bootstrap.sh` du dépôt et l'exécuter.
 
 ```bash
 wget https://raw.githubusercontent.com/speedcubingfrance/speedcubingfrance.org/v2/scripts/bootstrap.sh
