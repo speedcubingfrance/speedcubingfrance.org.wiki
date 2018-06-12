@@ -18,7 +18,7 @@ Il devrait :
   - Cloner le dépôt speedcubingfrance.org
   - Configurer l'utilisateur postgres
   - Mettre en place le `DATABASE_PASSWORD` dans les variables d'environnements (dans le fichier `.env.production`). Le mot de passe est généré aléatoirement, le seul moyen de l'avoir est donc de consulter le fichier d'environnement.
-  - Éventuellement créer un certificat (il faut rentrer l'adresse email de l'AFS)
+  - Éventuellement créer un certificat (il faut rentrer l'adresse email de l'AFS, et accepter les conditions d'utilisation de letsencrypt)
   - Installer nginx et sa configuration
   - Installer le cron pour le renouvellement du certificat
   - Lancer le bootstrap AFS
