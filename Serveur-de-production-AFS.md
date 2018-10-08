@@ -52,7 +52,7 @@ Le script `deploy.sh` contient des commandes utiles pour le déploiement :
 
 Il suffit alors de lancer :
 
-`ssh afs@dev.speedcubingfrance.org speedcubingfrance.org/scripts/deploy.sh pull_latest rebuild_rails`
+`ssh afs@speedcubingfrance.org speedcubingfrance.org/scripts/deploy.sh pull_latest rebuild_rails`
 
 Et de se logguer pour effectuer les éventuelles migrations (ne pas oublier de redémarrer de serveur après les migrations !).
 
