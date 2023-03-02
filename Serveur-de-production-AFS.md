@@ -1,8 +1,20 @@
 ## Premier déploiement (bootstrap)
 
-Le serveur de production de l'AFS est un VPS chez OVH (cf les infos des identifiants).
+Ou "comment regénérer un serveur si Philippe se prend un bus ou le datacenter prend feu une nouvelle fois".
 
-Une fois le VPS d'OVH (ré)-installé (choisir Debian 9 en anglais), il faut se logger dessus (en root), récupérer le fichier `scripts/bootstrap.sh` du dépôt et l'exécuter.
+Le serveur de production de l'AFS est un VPS chez OVH : il suffit de le (ré)-installer (avec un Debian 11 au moment d'écrire ces lignes), ou d'en créer un nouveau si besoin.
+
+À partir de là, voici la liste des étapes à faire pour obtenir une image "neuve" :
+  - ssh sur le serveur
+  - récupérer une copie du dépôt (en fait ce qui nous intéresse c'est le dossier `ci/chef`) : soit via git, soit en téléchargeant un tgz. En détails il suffit de :
+```bash
+cd /tmp
+sudo apt install git
+git clone https://github.com/speedcubingfrance/speedcubingfrance.org.git
+```
+  - Récupérer le fichier "secret" (demander à un des admins ou au bureau) qui sert à déchiffrer le databag de production qui est [ici](https://github.com/speedcubingfrance/speedcubingfrance.org/blob/master/ci/chef/data_bags/variables/production.json).
+
+Une fois le VPS d'OVH (ré)-installé (choisir Debian 11 en anglais), il faut se logger dessus (en root), récupérer le fichier `scripts/bootstrap.sh` du dépôt et l'exécuter.
 
 ```bash
 wget https://raw.githubusercontent.com/speedcubingfrance/speedcubingfrance.org/master/scripts/bootstrap.sh
